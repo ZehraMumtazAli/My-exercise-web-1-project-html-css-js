@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pain Relief Exercise Guide</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#f093fb,#4facfe);
+    background-size:400% 400%;
+    animation:gradientShift 15s ease infinite;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+@keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    background:#ffffffee;
+    width:100%;
+    max-width:500px;
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    animation:slideUp .6s ease;
+}
+
+@keyframes slideUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.content-wrapper{
+    padding:40px 35px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+h1{
+    font-size:28px;
+    color:#2d3748;
+}
+
+.subtitle{
+    font-size:14px;
+    color:#718096;
+}
+
+label{
+    font-size:14px;
+    font-weight:600;
+    color:#4a5568;
+    display:block;
+    margin-bottom:6px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:2px solid #e2e8f0;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border-color:#667eea;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+}
+
+.spinner{
+    width:40px;
+    height:40px;
+    border:4px solid #eee;
+    border-top:4px solid #667eea;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:auto;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0);}
+    100%{transform:rotate(360deg);}
+}
+
+.output{
+    display:none;
+    margin-top:25px;
+}
+
+.greeting{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    padding:18px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.exercise-card{
+    background:#f7fafc;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    border-left:4px solid #667eea;
+}
+
+.exercise-card h3{
+    font-size:16px;
+    margin-bottom:6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.badge{
+    background:#667eea;
+    color:white;
+    padding:3px 8px;
+    font-size:11px;
+    border-radius:20px;
+}
+
+.footer-note{
+    background:#edf2f7;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    font-size:13px;
+    margin-top:20px;
+}
+
+.warning{
+    background:#fff5f5;
+    border:2px solid #feb2b2;
+    color:#c53030;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="content-wrapper">
+
+        <div class="header">
+            <h1>Pain Relief Exercise Guide</h1>
+            <p class="subtitle">Personalized exercise recommendations</p>
+        </div>
+
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Select Pain Condition</label>
+        <select id="condition">
+            <option value="">Choose</option>
+            <option value="lowerback">Lower Back Pain</option>
+            <option value="neck">Neck Pain</option>
+            <option value="shoulder">Shoulder Pain</option>
+            <option value="knee">Knee Pain</option>
+            <option value="hip">Hip Pain</option>
+            <option value="wrist">Wrist Pain</option>
+            <option value="ankle">Ankle Pain</option>
+            <option value="upperback">Upper Back Pain</option>
+        </select>
+
+        <button onclick="recommend()">Get Exercise Plan</button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading exercises...</p>
+        </div>
+
+        <div class="output" id="result"></div>
+
+    </div>
+</div>
+
+<script>
+const exercises={
+lowerback:["Cat-Cow Stretch","Child’s Pose","Pelvic Tilts","Bridge Exercise"],
+neck:["Neck Tilts","Chin Tucks","Shoulder Rolls","Upper Trapezius Stretch"],
+shoulder:["Arm Circles","Wall Angels","Pendulum Swings","Cross Body Stretch"],
+knee:["Quadriceps Stretch","Straight Leg Raise","Heel Slides","Wall Sit"],
+hip:["Hip Flexor Stretch","Clamshell Exercise","Pigeon Pose"],
+wrist:["Wrist Circles","Prayer Stretch","Finger Stretch"],
+ankle:["Ankle Circles","Toe Raises","Heel Walk"],
+upperback:["Scapular Squeeze","Thoracic Extension","Wall Slides"]
+};
+
+function recommend(){
+    const name=document.getElementById("name").value.trim();
+    const condition=document.getElementById("condition").value;
+    const result=document.getElementById("result");
+    const loading=document.getElementById("loading");
+
+    if(!name||!condition){
+        result.style.display="block";
+        result.innerHTML='<div class="warning">Please enter your name and select a condition.</div>';
+        return;
+    }
+
+    result.style.display="none";
+    loading.style.display="block";
+
+    setTimeout(()=>{
+        loading.style.display="none";
+
+        let list=exercises[condition].map(e=>`
+            <div class="exercise-card">
+                <h3>${e}<span class="badge">Easy</span></h3>
+                <p>Perform 10–15 repetitions</p>
+            </div>
+        `).join("");
+
+        result.innerHTML=`
+        <div class="greeting">
+            <h2>Welcome, ${name}</h2>
+            <p>Your personalized exercise plan</p>
+        </div>
+        ${list}
+        <div class="footer-note">
+            Perform exercises 2–3 times daily. Stop if pain increases and consult a healthcare professional.
+        </div>
+        `;
+
+        result.style.display="block";
+    },1000);
+}
+</script>
+
+</body>
+</html>
